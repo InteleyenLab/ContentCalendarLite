@@ -1,6 +1,6 @@
 # ContentCalendarLite
 
-CLI Python para generar un calendario semanal de contenidos y exportarlo como CSV.
+CLI Go para generar un calendario semanal de contenidos y exportarlo como CSV.
 
 ## Problema
 
@@ -8,21 +8,20 @@ Los equipos pequeños pierden tiempo armando desde cero una primera programació
 
 ## Implementación
 
-- `content_calendar/calendar.py`: generador de siete entradas.
-- Salida CSV compatible con Excel, Sheets y herramientas de operación.
-- `tests/test_calendar.py`: prueba del número y contenido de entradas.
-- `index.html`: demo visual para usuarios no técnicos.
+- `calendar/calendar.go`: generador de siete entradas y exportador CSV.
+- `cmd/calendar/main.go`: CLI con flags.
+- `calendar/calendar_test.go`: prueba del calendario.
+- Usa la librería estándar de Go, sin dependencias externas.
 
 ## Uso
 
 ```bash
-pip install -e .
-content-calendar --brand Acme --channel LinkedIn --objective educate > calendar.csv
-pytest
+go test ./...
+go run ./cmd/calendar --brand Acme --channel LinkedIn --objective educate > calendar.csv
 ```
 
 ## Stack
 
-Python 3.11+, argparse y csv estándar.
+Go 1.22 y librería estándar.
 
 > Genera un punto de partida; la estrategia final necesita objetivos, audiencia y calendario comercial reales.
