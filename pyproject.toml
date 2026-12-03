@@ -1,7 +1,0 @@
-[project]
-name = "content-calendar-lite"
-version = "1.0.0"
-description = "Generate a weekly content plan and export CSV"
-requires-python = ">=3.11"
-[project.scripts]
-content-calendar = "content_calendar.calendar:main"
