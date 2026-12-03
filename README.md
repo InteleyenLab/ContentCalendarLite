@@ -1,21 +1,28 @@
 # ContentCalendarLite
 
-Generador de un calendario semanal de contenidos para campañas digitales.
+CLI Python para generar un calendario semanal de contenidos y exportarlo como CSV.
 
-## Qué hace
+## Problema
 
-- Crea siete ideas con formatos variados.
-- Permite elegir canal y objetivo.
-- Exporta el resultado a un archivo CSV para continuar el trabajo en Sheets o Excel.
+Los equipos pequeños pierden tiempo armando desde cero una primera programación editorial.
+
+## Implementación
+
+- `content_calendar/calendar.py`: generador de siete entradas.
+- Salida CSV compatible con Excel, Sheets y herramientas de operación.
+- `tests/test_calendar.py`: prueba del número y contenido de entradas.
+- `index.html`: demo visual para usuarios no técnicos.
 
 ## Uso
 
-Abre [index.html](./index.html), elige marca, canal y objetivo. Pulsa **Generar calendario** y luego **Descargar CSV**.
+```bash
+pip install -e .
+content-calendar --brand Acme --channel LinkedIn --objective educate > calendar.csv
+pytest
+```
 
-## Tecnologías
+## Stack
 
-HTML, CSS y JavaScript vanilla.
+Python 3.11+, argparse y csv estándar.
 
-## Alcance
-
-Es un punto de partida operativo, no un sustituto de una estrategia de contenidos completa.
+> Genera un punto de partida; la estrategia final necesita objetivos, audiencia y calendario comercial reales.
